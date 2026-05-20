@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000000;
+  --foreground: #f1f5f9;
+}
+
+/* Dashboard-only theming (independent of global theme) */
+.dashboard-theme-light {
+  --dash-bg: #ffffff;
+  --dash-surface: #f8fafc;
+  --dash-surface-2: #ffffff;
+  --dash-border: rgba(15, 23, 42, 0.10);
+  --dash-border-2: rgba(15, 23, 42, 0.08);
+  --dash-fg: #0f172a;
+  --dash-muted: #475569;
+  --dash-muted-2: #64748b;
+  --dash-input: rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-theme-dark {
+  --dash-bg: #000000;
+  --dash-surface: #0b0f14;
+  --dash-surface-2: rgba(255, 255, 255, 0.03);
+  --dash-border: rgba(255, 255, 255, 0.08);
+  --dash-border-2: rgba(255, 255, 255, 0.06);
+  --dash-fg: #f1f5f9;
+  --dash-muted: #94a3b8;
+  --dash-muted-2: #64748b;
+  --dash-input: rgba(255, 255, 255, 0.04);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  ::selection {
+    background: rgba(59, 130, 246, 0.3);
+    color: #fff;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes grid-fade {
+  0% { opacity: 0; }
+  50% { opacity: 0.03; }
+  100% { opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+}
